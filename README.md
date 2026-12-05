@@ -208,6 +208,8 @@ RunProof 在交付任务输入前登记本地 adapter 的进程身份。Linux �
 
 Worker 对数据库等待设上限。已经结束但提交结果未确认的 Attempt 会保留本地检查点，可在连接恢复后按原令牌核对。 [断连验收与恢复](docs/database-disconnect.md)
 
+校园 RAG 或 RepoFix 的远端结果待核对时，按原 Attempt 检查本地状态、服务侧记录、产物与用量。 [单机运维演练](docs/database-disconnect.md#远端结果待核对)
+
 ### 故障实验
 
 准备一个专用 PostgreSQL 测试数据库，并使用支持 pidfd 的 Linux 环境。每个试验使用独立实验 ID，写入测试库并保留记录。HTTP 场景只连接本机替身。输出路径须是新目录。
