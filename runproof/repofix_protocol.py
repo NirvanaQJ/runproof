@@ -1,0 +1,12 @@
+"""Public, version-pinned RepoFix CLI contract. No dependency on the RepoFix package."""
+
+REPOFIX_VERSION = "repofix-v0.2.0"
+REPOFIX_COMMIT = "da30e3903ff16501b2c0253e4ba426298591fd5e"
+CODING_SCORER = "repofix-chunked-even-v1"
+PUBLIC_CASE = "more-itertools-chunked-even-public-example"
+TASK_PATH = "examples/chunked_even/task.json"
+BASE_COMMIT = "4aeb4338ae1407d8da9723e86da99efeb446f719"
+REFERENCE_COMMIT = "fbd55137fe47b44f55190c3714c75f1b21bf834d"
+SNAPSHOT = "sha256:969204a61103275378e580febed340db8859ace214628748c21a187a7c92f107"
+IMAGE = "python@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f"
+ALLOWED_PATH = "more_itertools/more.py"

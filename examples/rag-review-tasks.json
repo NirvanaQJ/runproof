@@ -1,0 +1,5 @@
+[
+  {"task_id": "library-hours", "input": {"question": "虚构校区图书馆周五几点闭馆？"}},
+  {"task_id": "bike-registration", "input": {"question": "虚构校区自行车登记需要带什么？"}},
+  {"task_id": "holiday-hours", "input": {"question": "虚构校区图书馆下次假期几点开门？"}}
+]

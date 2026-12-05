@@ -1,0 +1,12 @@
+{
+  "corpus_version": "campus-notices-synthetic-v1",
+  "documents": {
+    "42": "虚构校区图书馆工作日公告：周五 18:00 闭馆。假期开放时间另行公告。",
+    "43": "虚构校区自行车登记通知：登记时请携带校园卡。"
+  },
+  "responses": {
+    "library-hours": {"answer": "虚构校区图书馆周五 18:00 闭馆，见工作日公告。", "sources": [{"doc_id": 42}]},
+    "bike-registration": {"answer": "需要携带校园卡，依据图书馆公告。", "sources": [{"doc_id": 42}, {"doc_id": 43}]},
+    "holiday-hours": {"answer": "现有公告没有下次假期的开门时间。", "sources": [{"doc_id": 42}]}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "scorer_version": "fixture-v1",
+  "expected_outputs": {
+    "correct-output": {"key": "status", "value": "ready"},
+    "wrong-output": {"key": "version", "value": "2"}
+  }
+}

@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!requirements-server.txt
+!runproof/
+!runproof/**
+!examples/
+!examples/**
+**/__pycache__
+**/*.py[cod]

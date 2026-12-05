@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RunProof report · $dataset</title>
+  <style>
+    :root { color-scheme: light; --ink: #183032; --dim: #4c6566; --line: #d5e2de; --accent: #145f56; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6f1; color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(1120px, calc(100% - 36px)); margin: 42px auto 56px; }
+    header { border-bottom: 1px solid var(--line); padding: 0 0 20px; }
+    header p { margin: 0; color: var(--accent); font-weight: 650; }
+    h1 { margin: 6px 0 0; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.15; overflow-wrap: anywhere; }
+    h2 { margin: 0 0 12px; font-size: 1.075rem; }
+    section { margin-top: 24px; }
+    .summary, .breakdown { display: grid; gap: 12px; }
+    .summary { grid-template-columns: repeat(auto-fit, minmax(min(218px, 100%), 1fr)); }
+    .breakdown { grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr)); }
+    .panel { padding: 17px 20px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .metric { display: block; color: var(--accent); font-size: 1.95rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .metric-note { margin: 7px 0 0; color: var(--dim); font-size: .875rem; }
+    dl { margin: 0; }
+    .counts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 5px; }
+    .counts > div + div { border-top: 1px solid #edf1ef; }
+    dt { color: var(--dim); font-size: .8125rem; }
+    dd { margin: 0; font: .875rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .metadata { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr)); gap: 12px 16px; }
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: left; }
+    th, td { padding: 12px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    thead { color: var(--dim); background: #e8efeb; font-size: .875rem; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    tbody th { width: 24%; overflow-wrap: anywhere; font-weight: 600; white-space: pre-wrap; }
+    .state { display: inline-block; padding: 1px 7px; border-radius: 5px; font: .75rem/1.7 ui-monospace, monospace; }
+    .ok { color: #165746; background: #ddefe3; }
+    .bad { color: #852b28; background: #fae4e2; }
+    .warn { color: #6b480b; background: #f6edcf; }
+    .neutral { color: #40575a; background: #eef1f0; }
+    summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+    .evidence { display: grid; gap: 8px; margin-top: 8px; min-width: 175px; max-width: 320px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 440px) { main { margin-top: 24px; } }
+    @media print { body { background: white; } main { width: 100%; margin: 0; } table { min-width: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>RunProof experiment report</p>
+    <h1>$dataset</h1>
+  </header>
+  <section class="summary" aria-label="Summary">
+    <div class="panel"><h2>Tasks with an execution outcome</h2><span class="metric">$finished / $total</span></div>
+    <div class="panel"><h2>Tasks with a quality verdict</h2><span class="metric">$judged / $total</span></div>
+    <div class="panel">
+      <h2>Pass rate among judged tasks</h2><span class="metric">$pass_rate</span>
+      <p class="metric-note">$passed passed · $failed failed</p>
+    </div>
+  </section>
+  <section class="breakdown" aria-label="State counts">
+    <div class="panel"><h2>Execution</h2><dl class="counts">$execution</dl></div>
+    <div class="panel"><h2>Evaluation</h2><dl class="counts">$evaluation</dl></div>
+  </section>
+  <section aria-labelledby="tasks">
+    <h2 id="tasks">Tasks</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="tasks">
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Execution</th><th scope="col">Evaluation</th><th scope="col">Quality</th><th scope="col">Evidence</th></tr></thead>
+        <tbody>$tasks</tbody>
+      </table>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="metadata">
+    <h2 id="metadata">Frozen experiment</h2>
+    <dl class="metadata">$metadata</dl>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  {
+    "task_id": "chunked-even-reference",
+    "input": {"case": "more-itertools-chunked-even-public-example", "mode": "reference"}
+  }
+]

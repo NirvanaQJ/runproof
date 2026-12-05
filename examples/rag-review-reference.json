@@ -1,0 +1,10 @@
+{
+  "scorer_version": "campus-rag-v1",
+  "dataset_version": "campus-rag-synthetic-v1",
+  "corpus_version": "campus-notices-synthetic-v1",
+  "expected_outputs": {
+    "library-hours": {"expected": "answer", "answer_points": ["周五 18:00 闭馆"], "allowed_doc_ids": [42]},
+    "bike-registration": {"expected": "answer", "answer_points": ["需携带校园卡"], "allowed_doc_ids": [43]},
+    "holiday-hours": {"expected": "abstain", "answer_points": [], "allowed_doc_ids": []}
+  }
+}

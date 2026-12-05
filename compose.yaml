@@ -1,0 +1,67 @@
+x-runproof-environment: &runproof-environment
+  RUNPROOF_DATABASE_URL: host=db dbname=runproof user=runproof
+  PGPASSWORD: ${RUNPROOF_POSTGRES_PASSWORD:?Set RUNPROOF_POSTGRES_PASSWORD}
+  RUNPROOF_ENABLE_RAG: ${RUNPROOF_ENABLE_RAG:-0}
+
+services:
+  db:
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_DB: runproof
+      POSTGRES_USER: runproof
+      POSTGRES_PASSWORD: ${RUNPROOF_POSTGRES_PASSWORD:?Set RUNPROOF_POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, runproof, -d, runproof]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: runproof-local
+    build: .
+    command: [python, -m, runproof, db-init]
+    environment: *runproof-environment
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: runproof-local
+    build: .
+    command: [python, -m, uvicorn, 'runproof.api:app', --host, 0.0.0.0, --port, '8000']
+    environment: *runproof-environment
+    ports:
+      - '127.0.0.1:${RUNPROOF_API_PORT:-8000}:8000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 2s
+      timeout: 4s
+      retries: 15
+
+  worker:
+    image: runproof-local
+    build: .
+    init: true
+    command: [python, -m, runproof.service_worker, --workers, '${RUNPROOF_WORKERS:-1}']
+    stop_grace_period: 5m15s
+    environment:
+      <<: *runproof-environment
+      RUNPROOF_PENDING_DIR: /var/lib/runproof/pending
+      RUNPROOF_RAG_BASE_URL: ${RUNPROOF_RAG_BASE_URL:-}
+      RUNPROOF_RAG_TOKEN: ${RUNPROOF_RAG_TOKEN:-}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - worker-data:/var/lib/runproof
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:
+  worker-data:

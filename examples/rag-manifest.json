@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "adapter": "campus-rag",
+  "dataset_version": "campus-rag-smoke-v1",
+  "system_version": "430ac07ea4b4949816d43f53c2a3ed6d36fd603e",
+  "scorer_version": "campus-rag-v1",
+  "model": "replace-with-deployed-model",
+  "seed_policy": "server-default",
+  "resource_budget": {
+    "timeout_ms": 30000
+  }
+}

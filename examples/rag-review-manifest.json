@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "adapter": "campus-rag",
+  "dataset_version": "campus-rag-synthetic-v1",
+  "system_version": "local-http-fixture-v1",
+  "scorer_version": "campus-rag-v1",
+  "model": "local-http-fixture",
+  "seed_policy": "deterministic",
+  "resource_budget": {"timeout_ms": 3000}
+}

@@ -1,0 +1,6 @@
+{
+  "scorer_version": "repofix-chunked-even-v1",
+  "expected_outputs": {
+    "chunked-even-reference": {"case": "more-itertools-chunked-even-public-example"}
+  }
+}

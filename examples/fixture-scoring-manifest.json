@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "adapter": "fixture",
+  "dataset_version": "fixture-scoring-v1",
+  "system_version": "lookup-v1",
+  "scorer_version": "fixture-v1",
+  "model": null,
+  "seed_policy": "deterministic",
+  "resource_budget": {
+    "timeout_ms": 1000
+  }
+}
